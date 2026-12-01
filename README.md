@@ -77,10 +77,15 @@ const_ref   : "|" NAME "|"
 | Модуль           | Назначение                                          |
 |------------------|-----------------------------------------------------|
 | `grammar.lark`   | грамматика языка для Lark                           |
-| `syntax.py`      | разбор текста; `parse` возвращает дерево Lark и превращает ошибки Lark в `ConfigSyntaxError` с понятным сообщением |
-| `translator.py`  | `translate(text)` — вычисление констант и значений; `ValueBuilder` — преобразователь дерева в `int`/`str`/`list`/`dict` |
+| `syntax.py`      | `parse(text)` — дерево разбора Lark; ошибки Lark → `ConfigSyntaxError` |
+| `translator.py`  | `translate(text)` — вычисление констант и значений  |
 | `yaml_output.py` | `to_yaml(documents)` — вывод в YAML                 |
-| `errors.py`      | `TranslationError`, `ConfigSyntaxError`, `ConfigSemanticError`, коды завершения |
+| `errors.py`      | классы ошибок и коды завершения                     |
+
+Класс `ValueBuilder` (`translator.py`) — преобразователь дерева Lark:
+числа → `int`, строки → `str`, массивы → `list`, словари → `dict`,
+`|имя|` → копия значения константы. Ошибки: `TranslationError` и его
+наследники `ConfigSyntaxError`, `ConfigSemanticError`.
 | `main.py`        | разбор аргументов, чтение файла, вывод результата   |
 
 ### Сообщения об ошибках
