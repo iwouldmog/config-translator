@@ -81,12 +81,12 @@ const_ref   : "|" NAME "|"
 | `translator.py`  | `translate(text)` — вычисление констант и значений  |
 | `yaml_output.py` | `to_yaml(documents)` — вывод в YAML                 |
 | `errors.py`      | классы ошибок и коды завершения                     |
+| `main.py`        | разбор аргументов, чтение файла, вывод результата   |
 
 Класс `ValueBuilder` (`translator.py`) — преобразователь дерева Lark:
 числа → `int`, строки → `str`, массивы → `list`, словари → `dict`,
 `|имя|` → копия значения константы. Ошибки: `TranslationError` и его
 наследники `ConfigSyntaxError`, `ConfigSemanticError`.
-| `main.py`        | разбор аргументов, чтение файла, вывод результата   |
 
 ### Сообщения об ошибках
 
