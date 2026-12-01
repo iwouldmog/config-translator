@@ -1,0 +1,28 @@
+group: ИКБО-65-25
+semester: 3
+disciplines:
+- title: Конфигурационное управление
+  teacher:
+    name: П. Н. Советов
+    department: Корпоративные информационные системы
+  hours:
+    lectures: 32
+    practice: 16
+  control: зачёт
+  tasks:
+  - эмулятор оболочки
+  - визуализатор зависимостей
+  - транслятор конфигураций
+- title: Математический анализ
+  hours:
+    lectures: 32
+    practice: 32
+  control: экзамен
+  tasks: []
+schedule:
+  monday:
+  - 1
+  - 2
+  wednesday:
+  - 3
+  friday: []
