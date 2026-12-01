@@ -1,0 +1,35 @@
+// Грамматика учебного конфигурационного языка (вариант 17).
+// Терминалы с префиксом "_" не попадают в дерево разбора.
+
+start: statement*
+
+?statement: declaration
+          | value
+
+declaration: NAME _IS value
+
+?value: NUMBER    -> number
+      | STRING    -> string
+      | array
+      | dictionary
+      | const_ref
+
+array: _ARRAY_OPEN value* _RPAR
+dictionary: _LBRACE entry* _RBRACE
+entry: NAME _COLON value _SEMICOLON
+const_ref: _BAR NAME _BAR
+
+_IS: "is"
+_ARRAY_OPEN: "'("
+_RPAR: ")"
+_LBRACE: "{"
+_RBRACE: "}"
+_COLON: ":"
+_SEMICOLON: ";"
+_BAR: "|"
+NAME: /[_a-z]+/
+NUMBER: /\d+/
+STRING: /\[\[[\s\S]*?\]\]/
+
+%import common.WS
+%ignore WS
