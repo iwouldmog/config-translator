@@ -75,9 +75,10 @@ class CliTest(unittest.TestCase):
     def test_short_option(self):
         """Путь к файлу задаётся и ключом ``-i``."""
         path = os.path.join(EXAMPLES_DIR, "web_server.conf")
-        code, out, _ = run_cli(["-i", path])
+        code, out, err = run_cli(["-i", path])
         self.assertEqual(code, EXIT_OK)
         self.assertTrue(out.startswith("server:"))
+        self.assertEqual(err, "")
 
     def test_syntax_error_to_stderr(self):
         """Синтаксическая ошибка: сообщение в stderr и код 1."""
@@ -87,8 +88,8 @@ class CliTest(unittest.TestCase):
 
     def test_missing_file(self):
         """Несуществующий файл."""
-        code, _, err = run_cli(["-i", "/nonexistent/file.conf"])
-        self.assertEqual(code, EXIT_ERROR)
+        code, out, err = run_cli(["-i", "/nonexistent/file.conf"])
+        self.assertEqual((code, out), (EXIT_ERROR, ""))
         self.assertIn("не удалось прочитать файл", err)
 
     def test_not_utf8_file(self):
@@ -96,8 +97,8 @@ class CliTest(unittest.TestCase):
         with tempfile.NamedTemporaryFile(suffix=".conf") as source:
             source.write(b"\xff\xfe\x00")
             source.flush()
-            code, _, err = run_cli(["-i", source.name])
-        self.assertEqual(code, EXIT_ERROR)
+            code, out, err = run_cli(["-i", source.name])
+        self.assertEqual((code, out), (EXIT_ERROR, ""))
         self.assertIn("UTF-8", err)
 
     def test_input_is_required(self):
